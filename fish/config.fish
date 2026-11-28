@@ -20,7 +20,11 @@ alias activate="source .venv/bin/activate.fish"
 
 fish_add_path ~/.local/bin
 fish_add_path ~/.cargo/bin
-
-
-# opencode
 fish_add_path /home/schluis/.opencode/bin
+
+# function opencode
+#     source /home/schluis/.config/op/plugins.sh
+#     set -lx ANTHROPIC_API_KEY "op://Private/Anthropic API Key/api key"
+#     op run -- kitty sh -lc 'command opencode '$argv
+# end
+

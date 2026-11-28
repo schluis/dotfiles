@@ -3,6 +3,8 @@
 ---@type LazySpec
 return {
   "nvimtools/none-ls.nvim",
+  -- AstroNvim v4's snapshot predates Neovim 0.12 compatibility fixes.
+  commit = "c4b82bb63b13856ba4d6b971b7aad3bb38fc6fe2",
   opts = function(_, config)
     -- config variable is the default configuration table for the setup function call
     -- local null_ls = require "null-ls"
