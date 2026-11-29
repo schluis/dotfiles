@@ -9,6 +9,10 @@
 !/opencode/
 !/opencode/cli.json
 !/opencode/opencode.jsonc
+!/opencode/agents/
+!/opencode/agents/reviewer.md
+!/opencode/agents/reviewer/
+!/opencode/agents/reviewer/check.md
 !/opencode/progress/
 !/opencode/progress/download.ts
 !/opencode/progress/index.ts

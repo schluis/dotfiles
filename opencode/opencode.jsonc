@@ -5,5 +5,8 @@
     "./progress",
     "opencode-super-sessions",
     "@plannotator/opencode@0.29.7"
-  ]
+  ],
+  "experimental": {
+    "subagent_depth": 2
+  }
 }
