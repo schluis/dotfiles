@@ -1,18 +1,14 @@
-if true then return end -- WARN: REMOVE THIS LINE TO ACTIVATE THIS FILE
+-- AstroNvim loads the legacy nvim-treesitter directives during Lazy setup.
+-- Neovim 0.12 passes a list of nodes for each capture to directive handlers.
+if vim.fn.has "nvim-0.12" == 1 then
+  local language_aliases = { ex = "elixir", pl = "perl", sh = "bash", uxn = "uxntal", ts = "typescript" }
 
--- This will run last in the setup process and is a good place to configure
--- things like custom filetypes. This just pure lua so anything that doesn't
--- fit in the normal config locations above can go here
+  vim.treesitter.query.add_directive("set-lang-from-info-string!", function(match, _, source, predicate, metadata)
+    local nodes = match[predicate[2]]
+    local node = nodes and nodes[#nodes]
+    if not node then return end
 
--- Set up custom filetypes
-vim.filetype.add {
-  extension = {
-    foo = "fooscript",
-  },
-  filename = {
-    ["Foofile"] = "fooscript",
-  },
-  pattern = {
-    ["~/%.config/foo/.*"] = "fooscript",
-  },
-}
+    local alias = vim.treesitter.get_node_text(node, source):lower()
+    metadata["injection.language"] = vim.filetype.match { filename = "a." .. alias } or language_aliases[alias] or alias
+  end, { force = true })
+end
