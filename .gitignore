@@ -6,6 +6,13 @@
 
 !/.opencode/
 !/.opencode/opencode.json
+!/opencode/
+!/opencode/cli.json
+!/opencode/opencode.jsonc
+!/opencode/progress/
+!/opencode/progress/download.ts
+!/opencode/progress/index.ts
+!/opencode/progress/tui.tsx
 !/fish/
 !/fish/config.fish
 !/fish/fish_plugins
